@@ -96,5 +96,5 @@ def setPropertyBille(bille: dict[str, str], propriete: str) -> None:
     :return: Rien
     """
 
-    bille[CONST.PROPERTIES] = propri
+    bille[CONST.PROPERTIES] = propriete
     return None
