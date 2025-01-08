@@ -44,3 +44,21 @@ def type_plateau(plateau: list[list[dict[str, str] | None]]) -> bool:
         return False
     return True
 
+
+def constuirePlateauAnglais() -> list[list[dict[str, str], str]]:
+    plateau = []
+    for li in range(7):
+        ligne = []
+        for co in range(7):
+            if (li, co) == (3, 3):
+                ligne.append(construireBille(CONST.EMPTY))
+            elif (li in range(2, 5) or co in range(2, 5)):
+                ligne.append(construireBille(CONST.PEG))
+            else:
+                ligne.append(None)
+        plateau.append(ligne)
+    return plateau
+
+
+
+
