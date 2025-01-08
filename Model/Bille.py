@@ -88,6 +88,7 @@ def getPropertyBille(bille: dict[str, str]) -> str:
     return bille[CONST.PROPERTIES]
 
 
+
 def setPropertyBille(bille: dict[str, str], propriete: str) -> None:
     """
     Modifie la propriété de la bille passée en paramètre par la propriété également passé en paramètre
