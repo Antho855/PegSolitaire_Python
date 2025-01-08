@@ -56,3 +56,50 @@ def type_tuple_position(pos: tuple[int, int]) -> bool:
     return True
 
 
+def construirePosition(nline : int, ncol : int) -> dict[str, int]:
+    """
+    Crée la position correspondant aux paramètres
+
+    :param nline: Numéro de ligne
+    :param ncol: Numéro de colonne
+    :return: La position sous la forme d'un dictionnaire
+    """
+
+    if type(nline) != int or type(ncol) != int :
+        raise TypeError("construirePosition : Un des paramètres n’est pas de type int")
+
+    return {CONST.NLINE : nline, CONST.NCOL : ncol}
+
+
+def getLignePosition(position : dict[str, int]) -> int:
+    """
+    Donne le numéro de ligne de la position
+
+    :param position: La position à traiter
+    :return: Le numéro de ligne de la position
+    """
+
+    if type_position(position) is False:
+        raise TypeError("getLignePosition : Le paramètre n’est pas une position")
+
+    return position[CONST.NLINE]
+
+
+def getColonnePosition(position : dict[str, int]) -> int:
+    """
+    Donne le numéro de colonne de la position
+
+    :param position: La position à traiter
+    :return: Le numéro de colonne de la position
+    """
+
+    if type_position(position) is False:
+        raise TypeError("getColonnePosition : Le paramètre n’est pas une position")
+
+    return position[CONST.NCOL]
+
+
+
+
+
+
