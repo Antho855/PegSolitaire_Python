@@ -97,4 +97,5 @@ def setPropertyBille(bille: dict[str, str], propriete: str) -> None:
     """
 
     bille[CONST.PROPERTIES] = propriete
+
     return None
