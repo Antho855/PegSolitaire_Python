@@ -2,7 +2,6 @@
 
 
 
-
 #
 # Essai d'implémentation de 'constantes'
 # en Python
