@@ -82,10 +82,10 @@ def getPropertyBille(bille: dict[str, str]) -> str:
     :return: La propriété de la bille
     """
 
-    if type_bille(bille) != dict:
+    if type_bille(bille) is False:
         raise TypeError("getPropertyBille : Le paramètre n'est pas une bille")
 
-    return bille[CONST.PROPERTIES]
+    return bille[CONST.PROPERTY]
 
 
 
@@ -102,7 +102,7 @@ def setPropertyBille(bille: dict[str, str], propriete: str) -> None:
         raise TypeError("setPropertyBille : Le premier paramètre n’est pas une bille ")
     if type(propriete) != str:
         raise TypeError("setPropertyBille : Le second paramètre n’est pas une chaîne de caractères.")
-    if bille[CONST.PROPERTY] not in CONST.PROPERTIES:
+    if propriete not in CONST.PROPERTIES:
         raise ValueError(f"setPropertyBille : Le second paramètre {propriete} n’est pas une propriété ")
 
     bille[CONST.PROPERTY] = propriete
