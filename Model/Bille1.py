@@ -57,10 +57,10 @@ def construireBille(propriete: str = CONST.PEG) -> dict[str, str]:
     if type(propriete) != str:
         raise TypeError("constuireBille : Le paramètre n'est pas une chaîne de caractères")
 
-    if propriete not in CONST.PROPERTIES
+    if propriete not in CONST.PROPERTIES:
         raise ValueError(f"constuireBille : la proprété ({propriete}) n'est pas reconnue")
 
-    return {CONST.PROPERTIES:propriete}
+    return {CONST.PROPERTY: propriete}
 
 
 def construireVide() -> dict:
@@ -71,7 +71,7 @@ def construireVide() -> dict:
     :return: Un dictionnaire avec pour valeur CONST.EMPTY (case sans bille)
     """
 
-    return constuireBille(CONST.EMPTY)
+    return construireBille(CONST.EMPTY)
 
 
 def getPropertyBille(bille: dict[str, str]) -> str:
@@ -96,6 +96,13 @@ def setPropertyBille(bille: dict[str, str], propriete: str) -> None:
     :param propriete: La propriété à mettre dans la bille
     :return: Rien
     """
+
+    if type_bille(bille) is False:
+        raise TypeError("setPropertyBille : Le premier paramètre n’est pas une bille ")
+    if type(propriete) != str:
+        raise TypeError("setPropertyBille : Le second paramètre n’est pas une chaîne de caractères.")
+    if bille[CONST.PROPERTY] not in CONST.PROPERTIES:
+        raise ValueError(f"setPropertyBille : Le second paramètre {propriete} n’est pas une propriété ")
 
     bille[CONST.PROPERTIES] = propriete
 
