@@ -254,8 +254,9 @@ def getPropertyPlateau(plateau : list[list[dict[str,str] | None]], position : di
     :param position: La position à traiter
     :return: La propriété de la bille en str
     """
+    dimension = getDimensionsPlateau(plateau)
 
-    if position[CONST.NLINE] < 0 or position[CONST.NLINE] > 6 or position[CONST.NCOL] < 0 or position[CONST.NCOL] > 6:
+    if position[CONST.NLINE] < 0 or position[CONST.NLINE] > dimension[0] or position[CONST.NCOL] < 0 or position[CONST.NCOL] > dimension[1]:
         raise ValueError("getPropertyPlateau : La position est en dehors du plateau")
 
 
