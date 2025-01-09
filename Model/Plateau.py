@@ -226,3 +226,40 @@ def getDimensionsPlateau(plateau : list[list[str, None]]) -> tuple[int, int]:
         raise TypeError("getDimensionsPlateau : le paramètre n’est pas un plateau ")
 
     return (len(plateau), len(plateau[0]))
+
+
+def verifierPositionPlateau(plateau : list[list[str, None]], position : dict) -> bool:
+    """
+    Verifie si la position donnée est bien une case jouable
+
+    :param plateau: Le plateau à traiter
+    :param position: La position à vérifier
+    :return: Un booléen correpondant à la présence d'une case ou non à cette position
+    """
+
+    if type_plateau(plateau) is False:
+        raise TypeError("verifierPositionPlateau : le premier paramètre n’est pas un plateau")
+
+    if type_position(position) is False:
+        raise TypeError("verifierPositionPlateau : le second paramètre n’est pas une position ")
+
+    return plateau[position[CONST.NLINE]][position[CONST.NCOL]] != None
+
+
+def getPropertyPlateau(plateau : list[list[str, None]], position : dict) -> str:
+    """
+    Donne la propriété de la bille (case)
+
+    :param plateau: Le plateau à traiter
+    :param position: La position à traiter
+    :return: La propriété de la bille en str
+    """
+
+    if position[CONST.NLINE] < 0 or position[CONST.NLINE] > 6 or position[CONST.NCOL] < 0 or position[CONST.NCOL] > 6:
+        raise ValueError("getPropertyPlateau : La position est en dehors du plateau")
+
+
+    if verifierPositionPlateau(plateau, position) is False:
+        raise TypeError("Ce n'est pas une emplacement jouable")
+
+    return plateau[position[CONST.NLINE]][position[CONST.NCOL]][CONST.PROPERTY]
