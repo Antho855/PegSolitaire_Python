@@ -47,19 +47,27 @@ def type_plateau(plateau: list[list[dict[str, str] | None]]) -> bool:
 
 def construirePlateauAnglais() -> list[list[dict[str, str], str]]:
     """
-    Crée un plateau anglais
+    Crée un plateau anglais:
+        #  . . 0 0 0 . .
+        #  . . 0 0 0 . .
+        #  0 0 0 0 0 0 0
+        #  0 0 0 _ 0 0 0
+        #  0 0 0 0 0 0 0
+        #  . . 0 0 0 . .
+        #  . . 0 0 0 . .
 
     :return: Le plateau anglais sous la forme d'une liste de sous-listes.
     """
 
     plateau = []
 
-    for li in range(7):
+    for li in range(7): # 7 lignes
         ligne = []
-        for co in range(7):
-            if (li, co) == (3, 3):
+        for co in range(7): # 7 colonnes
+            if (li, co) == (3, 3):  # Coordonnées du centre
                 ligne.append(construireBille(CONST.EMPTY))
             elif (li in range(2, 5) or co in range(2, 5)):
+                # Remplissage de billes de la ligne 2 à 4 et de la colonne 2 à 4
                 ligne.append(construireBille(CONST.PEG))
             else:
                 ligne.append(None)
@@ -71,18 +79,27 @@ def construirePlateauAnglais() -> list[list[dict[str, str], str]]:
 def construirePlateauAllemand() -> list[list[dict[str,str], str]]:
     """
     Crée un plateau allemand
-
+        #  . . . 0 0 0 . . .
+        #  . . . 0 0 0 . . .
+        #  . . . 0 0 0 . . .
+        #  0 0 0 0 0 0 0 0 0
+        #  0 0 0 0 _ 0 0 0 0
+        #  0 0 0 0 0 0 0 0 0
+        #  . . . 0 0 0 . . .
+        #  . . . 0 0 0 . . .
+        #  . . . 0 0 0 . . .
     :return: Le plateau allemand sous la forme d'une liste de sous-listes
     """
 
     plateau = []
 
-    for li in range(9):
+    for li in range(9): # 9 lignes
         ligne = []
-        for co in range(9):
-            if (li, co) == (4, 4):
+        for co in range(9): # 9 colonnes
+            if (li, co) == (4, 4): # Coordonnées de la case vide
                 ligne.append(construireBille(CONST.EMPTY))
             elif (li in range(3, 6) or co in range(3, 6)):
+                # Remplissage de billes de la ligne 3 à 5 et de la colonne 3 à 5
                 ligne.append(construireBille(CONST.PEG))
             else:
                 ligne.append(None)
@@ -93,18 +110,25 @@ def construirePlateauAllemand() -> list[list[dict[str,str], str]]:
 
 def construirePlateauEurope() -> list[list[dict[str,str], str]]:
     """
-    Crée un plateau européen
+    Crée un plateau européen:
+        #  . . 0 0 0 . .
+        #  . 0 0 0 0 0 .
+        #  0 0 0 _ 0 0 0
+        #  0 0 0 0 0 0 0
+        #  0 0 0 0 0 0 0
+        #  . 0 0 0 0 0 .
+        #  . . 0 0 0 . .
 
     :return: Le plateau européen sous la forme d'une liste de sous-listes
     """
 
     plateau = []
 
-    for li in range(7):
+    for li in range(7): # 7 lignes
         ligne = []
-        for co in range(7):
-            if li == 0 or li == 6:
-                if 2 <= co <= 4:
+        for co in range(7): # 7 colonnes
+            if li == 0 or li == 6:  # 1er et dernière lignes
+                if 2 <= co <= 4: # Colonnes 2 à 4
                     ligne.append(construireBille(CONST.PEG))
                 else:
                     ligne.append(None)
@@ -114,7 +138,7 @@ def construirePlateauEurope() -> list[list[dict[str,str], str]]:
                 else:
                     ligne.append(None)
             elif li in [2, 3, 4]:
-                if li == 2 and co == 3:
+                if li == 2 and co == 3: # Coordonnées de la case vide
                     ligne.append(construireBille(CONST.EMPTY))
                 else:
                     ligne.append(construireBille(CONST.PEG))
@@ -127,16 +151,24 @@ def construirePlateauEurope() -> list[list[dict[str,str], str]]:
 
 def construirePlateauAsymetrique() -> list[list[dict[str,str], str]]:
     """
-    Crée un plateau asymetrique
+    Crée un plateau asymetrique:
+        #  . . 0 0 0 . . .
+        #  . . 0 0 0 . . .
+        #  . . 0 0 0 . . .
+        #  0 0 0 0 0 0 0 0
+        #  0 0 0 _ 0 0 0 0
+        #  0 0 0 0 0 0 0 0
+        #  . . 0 0 0 . . .
+        #  . . 0 0 0 . . .
 
     :return: Le plateau asymetrique sous la forme d'une liste de sous-listes
     """
     plateau = []
 
-    for li in range(8):
+    for li in range(8): # 8 lignes
         ligne = []
-        for co in range(8):
-            if (li, co) == (4, 3):
+        for co in range(8): # 8 colonnes
+            if (li, co) == (4, 3): # Coordonnées de la case vide
                 ligne.append(construireBille(CONST.EMPTY))
             elif (li in range(3, 6) or co in range(2, 5)):
                 ligne.append(construireBille(CONST.PEG))
@@ -149,7 +181,16 @@ def construirePlateauAsymetrique() -> list[list[dict[str,str], str]]:
 
 def construirePlateauDiamant() -> list[list[dict[str,str], str]]:
     """
-    Crée un plateau diamant
+    Crée un plateau diamant:
+        #  . . . . 0 . . . .
+        #  . . . 0 0 0 . . .
+        #  . . 0 0 0 0 0 . .
+        #  . 0 0 0 0 0 0 0 .
+        #  0 0 0 0 _ 0 0 0 0
+        #  . 0 0 0 0 0 0 0 .
+        #  . . 0 0 0 0 0 . .
+        #  . . . 0 0 0 . . .
+        #  . . . . 0 . . . .
 
     :return: Le plateau diamant sous la forme d'une liste de sous-listes
     """
@@ -157,13 +198,14 @@ def construirePlateauDiamant() -> list[list[dict[str,str], str]]:
     plateau = []
     hauteur = 9
 
-    for i in range(1, hauteur+1, 2):
+    for i in range(1, hauteur+1, 2): # Partie supérieur du losange dont la ligne centrale
         espace = (hauteur - i) // 2
         ligne = [None] * espace + [construireBille(CONST.PEG)] * i + [None] * espace
         plateau.append(ligne)
-        if i == 9:
+        if i == 9: # Placement de la case vide
             ligne[5] = construireBille(CONST.EMPTY)
-    for i in range(hauteur -2, 0, -2):
+
+    for i in range(hauteur -2, 0, -2): # Partie indérieur du losange
         espace = (hauteur - i) //2
         ligne = [None] * espace + [construireBille(CONST.PEG)] * i + [None] * espace
         plateau.append(ligne)
