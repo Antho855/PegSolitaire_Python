@@ -210,6 +210,7 @@ def construirePlateauDiamant() -> list[list[dict[str,str], str]]:
         ligne = [None] * espace + [construireBille(CONST.PEG)] * i + [None] * espace
         plateau.append(ligne)
 
+
     return plateau
 
 
