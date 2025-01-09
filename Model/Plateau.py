@@ -45,7 +45,7 @@ def type_plateau(plateau: list[list[dict[str, str] | None]]) -> bool:
     return True
 
 
-def constuirePlateauAnglais() -> list[list[dict[str, str], str]]:
+def construirePlateauAnglais() -> list[list[dict[str, str], str]]:
     plateau = []
     for li in range(7):
         ligne = []

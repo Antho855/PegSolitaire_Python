@@ -4,7 +4,6 @@
 
 from Model.Consts import CONST
 from Model.debug import debug
-from Model.Consts import CONST
 
 #
 # La bille
