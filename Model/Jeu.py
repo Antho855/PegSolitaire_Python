@@ -33,3 +33,49 @@ def type_jeu(jeu: dict) -> bool:
     if jeu[CONST.SYMMETRIES] not in CONST.SYMMETRY_VALUES:
         return False
     return True
+
+
+def construireJeu(nom : str) -> dict:
+    """
+    Donne la représentation du jeu selon son nom
+
+    :param nom: La configuration du plateau
+    :return: Le dictionnaire correspondant au jeu
+    """
+
+    if type(nom) != str:
+        raise TypeError("construireJeu : le paramètre n’est pas une chaîne de caractères")
+
+    if nom not in CONST.CONFIGURATIONS:
+        raise ValueError(f"construireJeu : La configuration {nom} n’est pas reconnue. ")
+
+    symetrie = CONST.ALL # Valeur de la symétrie par défaut
+
+
+    # Recherche du plateau en fonction du nom
+    if nom == CONST.ENGLISH:
+        plateau = construirePlateauAnglais()
+    elif nom == CONST.GERMAN:
+        plateau : construirePlateauAllemand()
+    elif nom == CONST.EUROPE:
+        plateau = construirePlateauEurope()
+    elif nom == CONST.ASYMMETRIC:
+        plateau = construirePlateauAsymetrique()
+        symetrie = CONST.NONE
+    else:
+        plateau = construirePlateauDiamant()
+
+    # Recherche de la position où la bille est retirée
+    centre_trouve = False
+    ligne = 0
+    dimension = getDimensionsPlateau(plateau)
+
+    while centre_trouve is False and ligne < dimension: # Les lignes
+        for col in range(dimension[0]): # Les colonnes
+            if getPropertyPlateau(plateau, construirePosition(ligne, col)) == CONST.EMPTY:
+                pos_centre = construirePosition(ligne,col)
+                centre_trouve = True
+        ligne += 1
+
+    return {CONST.NAME : nom, CONST.BOARD : plateau, CONST.CENTER : pos_centre, CONST.SYMMETRIES : symetrie}
+
