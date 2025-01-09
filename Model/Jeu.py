@@ -79,3 +79,47 @@ def construireJeu(nom : str) -> dict:
 
     return {CONST.NAME : nom, CONST.BOARD : plateau, CONST.CENTER : pos_centre, CONST.SYMMETRIES : symetrie}
 
+
+def getNomJeu(jeu : dict) -> str:
+    """
+    Renvoie le nom du jeu
+
+    :param jeu: Le jeu à traiter
+    :return: Le nom du jeu en str
+    """
+
+    return jeu[CONST.NAME]
+
+
+def getCentreJeu(jeu : dict) -> dict[str, int]:
+    """
+    Renvoie la position de la bille à retirer
+
+    :param jeu: Le jeu à traiter
+    :return: La position de la billa à retirer sous la forme d'un dictionnaire
+    """
+
+    return jeu[CONST.CENTER]
+
+
+def getPlateauJeu(jeu: dict) -> list[list[dict[str,str] | None]]:
+    """
+    Renvoie le plateau de jeu
+
+    :param jeu: Le jeu à traiter
+    :return: Le plateau de jeu sous la forme de liste en 2D
+    """
+
+    return jeu[CONST.BOARD]
+
+
+def getSymetriesJeu(jeu : dict) -> str:
+    """
+    Renvoie toutes les symétries du plateau
+
+    :param jeu: Le jeu à traiter
+    :return: Les symétries du jeu en str
+    """
+
+    return jeu[CONST.SYMMETRIES]
+
