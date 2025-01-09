@@ -214,4 +214,15 @@ def construirePlateauDiamant() -> list[list[dict[str,str], str]]:
     return plateau
 
 
+def getDimensionsPlateau(plateau : list[list[str, None]]) -> tuple[int, int]:
+    """
+    Donne les dimensions du plateau
 
+    :param plateau: Le plateau à traiter
+    :return: Le tuple des dimensions (lignes, colonnes)
+    """
+
+    if type_plateau(plateau) is False:
+        raise TypeError("getDimensionsPlateau : le paramètre n’est pas un plateau ")
+
+    return (len(plateau), len(plateau[0]))
