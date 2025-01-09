@@ -214,7 +214,7 @@ def construirePlateauDiamant() -> list[list[dict[str,str], str]]:
     return plateau
 
 
-def getDimensionsPlateau(plateau : list[list[str, None]]) -> tuple[int, int]:
+def getDimensionsPlateau(plateau : list[list[dict[str,str] | None]]) -> tuple[int, int]:
     """
     Donne les dimensions du plateau
 
@@ -228,7 +228,7 @@ def getDimensionsPlateau(plateau : list[list[str, None]]) -> tuple[int, int]:
     return (len(plateau), len(plateau[0]))
 
 
-def verifierPositionPlateau(plateau : list[list[str, None]], position : dict) -> bool:
+def verifierPositionPlateau(plateau : list[list[dict[str,str] | None]], position : dict) -> bool:
     """
     Verifie si la position donnée est bien une case jouable
 
@@ -246,7 +246,7 @@ def verifierPositionPlateau(plateau : list[list[str, None]], position : dict) ->
     return plateau[position[CONST.NLINE]][position[CONST.NCOL]] != None
 
 
-def getPropertyPlateau(plateau : list[list[str, None]], position : dict) -> str:
+def getPropertyPlateau(plateau : list[list[dict[str,str] | None]], position : dict) -> str:
     """
     Donne la propriété de la bille (case)
 
@@ -263,3 +263,34 @@ def getPropertyPlateau(plateau : list[list[str, None]], position : dict) -> str:
         raise TypeError("Ce n'est pas une emplacement jouable")
 
     return plateau[position[CONST.NLINE]][position[CONST.NCOL]][CONST.PROPERTY]
+
+
+def afficherPlateau(plateau : list[list[dict[str,str] | None]]) -> None:
+    """
+    Crée une version visuelle du plateau
+
+    :param plateau: Plateau à représenter
+    :return: Rien
+    """
+
+    alphabet = ["A", "B", "C", "D", "E", "F", "G", "H", "I"]
+    dimension = getDimensionsPlateau(plateau)
+
+    for li in range(dimension[0]): # Les lignes du plateau
+        ch = alphabet[li]
+        for co in range(dimension[1]):
+            if verifierPositionPlateau(plateau, construirePosition(li, co)) is False:
+                ch += "  "
+            elif getPropertyPlateau(plateau, construirePosition(li, co)) == CONST.PEG:
+                ch += " O"
+            else:
+                ch += " ."
+        print(ch)
+
+    ch = " "
+    for i in range(1, dimension[0] +1): # La dernière lignes avec les chiffres
+        ch += " " + str(i)
+    print(ch)
+
+
+    return None
