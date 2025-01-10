@@ -115,7 +115,7 @@ def positionToTuple(position : dict[str, int]) -> tuple[int, int]:
 
 def tupleToPosition(position : tuple[int, int]) -> dict[str, int]:
     """
-    Tranforme un tuple de position en un dictionnaire
+    Transforme un tuple de position en un dictionnaire
 
     :param position: Le tuple représentant la position
     :return: La positions sous la forme d'un dictionnaire
