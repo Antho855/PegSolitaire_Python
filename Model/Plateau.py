@@ -203,7 +203,7 @@ def construirePlateauDiamant() -> list[list[dict[str,str], str]]:
         ligne = [None] * espace + [construireBille(CONST.PEG)] * i + [None] * espace
         plateau.append(ligne)
         if i == 9: # Placement de la case vide
-            ligne[5] = construireBille(CONST.EMPTY)
+            ligne[4] = construireBille(CONST.EMPTY)
 
     for i in range(hauteur -2, 0, -2): # Partie indérieur du losange
         espace = (hauteur - i) //2
