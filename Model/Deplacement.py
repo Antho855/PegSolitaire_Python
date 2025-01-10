@@ -49,3 +49,23 @@ def type_deplacement(dep: dict) -> bool:
     return True
 
 
+def construireDeplacement(couple : tuple[tuple[int, int], str], position : dict[str, int], liste_couple : list[tuple]) -> dict:
+    """
+    Renvoie le déplacement
+
+    :param couple: Le couple correspondant à la bille à déplacer
+    :param position: La position de déstination
+    :param liste_couple: La liste des billes à supprimer
+    :return: Le dictionnaire correspondant au déplacent
+    """
+
+    if not(type_couple(couple)): # Vérifie si le premier paramètre est un couple (tuple)
+        raise TypeError("construireDeplacement : le premier paramètre n’est pas un couple.")
+
+    if not(type_position(position)): # Vérifie si le deuxième paramètre est un tuple de position
+        raise TypeError("construireDeplacement : le second paramètre n’est pas une position")
+
+    if type(liste_couple) != list or not(type_couple(liste_couple[0])): # Vérifie si le 3ème paramètre est une liste de couple
+        raise TypeError("construireDeplacement : le troisième paramètre n’est pas une liste de couples. ")
+
+    return {CONST.SRC : couple, CONST.DST : position, CONST.RM_LST : liste_couple}
