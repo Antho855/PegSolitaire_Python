@@ -78,7 +78,7 @@ def getTuplePositionCouple(couple: tuple[tuple[int, int], str]) -> tuple[int, in
     :raise TypeError: Si le paramètre n'est pas un Couple
     """
     if not type_couple(couple):
-        raise TypeError("Le paramètre n'est pas un couple")
+        raise TypeError(" getTuplePositionCouple : Le paramètre n'est pas un couple")
     return couple[0]
 
 
@@ -90,6 +90,10 @@ def getPositionCouple(couple: tuple[tuple[int, int], str]) -> dict[str, int]:
     :return: Position du couple
     :raise TypeError: Si le paramètre n'est pas un Couple
     """
+
+    if type_couple(couple) is False:
+        raise TypeError("getPositionCouple : Le paramètre n’est pas un couple ")
+
     (li, co) = getTuplePositionCouple(couple)
     return construirePosition(li, co)
 
@@ -104,7 +108,7 @@ def getPropertyCouple(couple: tuple[tuple[int, int], str]) -> str:
     :raise TypeError: Si le paramètre n'est pas un couple
     """
     if not type_couple(couple):
-        raise TypeError("Le paramètre n'est pas un couple")
+        raise TypeError("getPropertyCouple : Le paramètre n'est pas un couple")
     return couple[1]
 
 
@@ -116,6 +120,10 @@ def getBilleCouple(couple: tuple[tuple[int, int], str]) -> dict[str, str]:
     :return: Bille
     :raise TypeError: Si le paramètre n'est pas une bille
     """
+
+    if not type_couple(couple):
+        raise TypeError("getBilleCouple  : Le paramètre n'est pas un couple")
+
     return construireBille(getPropertyCouple(couple))
 
 
