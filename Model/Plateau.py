@@ -256,12 +256,8 @@ def getPropertyPlateau(plateau : list[list[dict[str,str] | None]], position : di
     """
     dimension = getDimensionsPlateau(plateau)
 
-    if position[CONST.NLINE] < 0 or position[CONST.NLINE] > dimension[0] or position[CONST.NCOL] < 0 or position[CONST.NCOL] > dimension[1]:
+    if not(verifierPositionPlateau(plateau, position)):
         raise ValueError("getPropertyPlateau : La position est en dehors du plateau")
-
-
-    if verifierPositionPlateau(plateau, position) is False:
-        raise TypeError("Ce n'est pas une emplacement jouable")
 
     return plateau[position[CONST.NLINE]][position[CONST.NCOL]][CONST.PROPERTY]
 

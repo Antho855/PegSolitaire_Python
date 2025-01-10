@@ -35,58 +35,58 @@ def type_jeu(jeu: dict) -> bool:
     return True
 
 
-def construireJeu(nom : str) -> dict:
+def construireJeu(nom_configuration):
     """
-    Donne la représentation du jeu selon son nom
+    Construit un dictionnaire représentant le jeu en fonction de la configuration du plateau.
+    :param nom_configuration: Nom de la configuration du plateau (str)
+    Une vérification est faite, si la chaine de caractère ne correspond à aucune configuration, une ValueError
+    s'affichera.
 
-    :param nom: La configuration du plateau
-    :return: Le dictionnaire correspondant au jeu
+    :return: Dictionnaire représentant le jeu (dict)
+    :raise TypeError: Si le paramètre n'est pas une chaîne de caractères
+    :raise ValueError: Si le nom de la configuration n'est pas reconnu
     """
+    if not isinstance(nom_configuration, str):
+        raise TypeError("construireJeu : le paramètre n'est pas une chaîne de caractères")
 
-    if type(nom) != str:
-        raise TypeError("construireJeu : le paramètre n’est pas une chaîne de caractères")
+    if nom_configuration not in CONST.CONFIGURATIONS:
+        raise ValueError(f"construireJeu : La configuration {nom_configuration} n'est pas reconnue.")
 
-    if nom not in CONST.CONFIGURATIONS:
-        raise ValueError(f"construireJeu : La configuration {nom} n’est pas reconnue. ")
+    # Initialisation des valeurs par défaut :
+    jeu = {
+        CONST.NAME: nom_configuration,
+        CONST.BOARD: None,
+        CONST.CENTER: None,
+        CONST.SYMMETRIES: CONST.NONE
+    }
+    #Plateau Anglais
+    if nom_configuration == CONST.ENGLISH:
+        jeu[CONST.BOARD] = construirePlateauAnglais()
+        jeu[CONST.CENTER] = construirePosition(3, 3)
+        jeu[CONST.SYMMETRIES] = CONST.ALL
+    #Plateau Allemand
+    elif nom_configuration == CONST.GERMAN:
+        jeu[CONST.BOARD] = construirePlateauAllemand()
+        jeu[CONST.CENTER] = construirePosition(4, 4)
+        jeu[CONST.SYMMETRIES] = CONST.ALL
+    #Plateau Européen
+    elif nom_configuration == CONST.EUROPE:
+        jeu[CONST.BOARD] = construirePlateauEurope()
+        jeu[CONST.CENTER] = construirePosition(2, 3)
+        jeu[CONST.SYMMETRIES] = CONST.ALL
+    #Plateau Diamant
+    elif nom_configuration == CONST.DIAMOND:
+        jeu[CONST.BOARD] = construirePlateauDiamant()
+        jeu[CONST.CENTER] = construirePosition(4, 4)
+        jeu[CONST.SYMMETRIES] = CONST.ALL
+    #Plateau Asymetrique
+    elif nom_configuration == CONST.ASYMMETRIC:
+        jeu[CONST.BOARD] = construirePlateauAsymetrique()
+        jeu[CONST.CENTER] = construirePosition(4, 3)
+        jeu[CONST.SYMMETRIES] = CONST.NONE
 
-    symetrie = CONST.ALL # Valeur de la symétrie par défaut
+    return jeu
 
-
-    # Recherche du plateau en fonction du nom
-    if nom == CONST.ENGLISH:
-        plateau = construirePlateauAnglais()
-    elif nom == CONST.GERMAN:
-        plateau : construirePlateauAllemand()
-    elif nom == CONST.EUROPE:
-        plateau = construirePlateauEurope()
-    elif nom == CONST.ASYMMETRIC:
-        plateau = construirePlateauAsymetrique()
-        symetrie = CONST.NONE
-    else:
-        plateau = construirePlateauDiamant()
-
-    # Recherche de la position où la bille est retirée
-    centre_trouve = False
-    ligne = 0
-    dimension = getDimensionsPlateau(plateau)
-
-    while centre_trouve is False and ligne < dimension[0]: # Les lignes
-        col = 0
-        while col < dimension[1] and centre_trouve == False:
-            if plateau[ligne][col] == None:
-                col += 1
-
-
-            elif getPropertyPlateau(plateau, construirePosition(ligne, col)) == CONST.PEG:
-                col += 1
-
-            elif getPropertyPlateau(plateau, construirePosition(ligne, col)) == CONST.EMPTY:
-                pos_centre = construirePosition(ligne,col)
-                centre_trouve = True
-        col = 0
-        ligne += 1
-
-    return {CONST.NAME : nom, CONST.BOARD : plateau, CONST.CENTER : pos_centre, CONST.SYMMETRIES : symetrie}
 
 
 def getNomJeu(jeu : dict) -> str:
