@@ -70,11 +70,19 @@ def construireJeu(nom : str) -> dict:
     ligne = 0
     dimension = getDimensionsPlateau(plateau)
 
-    while centre_trouve is False and ligne < dimension: # Les lignes
-        for col in range(dimension[0]): # Les colonnes
-            if getPropertyPlateau(plateau, construirePosition(ligne, col)) == CONST.EMPTY:
+    while centre_trouve is False and ligne < dimension[0]: # Les lignes
+        col = 0
+        while col < dimension[1] and centre_trouve == False:
+            if plateau[ligne][col] == None:
+                col += 1
+
+            elif getPropertyPlateau(plateau, construirePosition(ligne, col)) == CONST.PEG:
+                col += 1
+
+            elif getPropertyPlateau(plateau, construirePosition(ligne, col)) == CONST.EMPTY:
                 pos_centre = construirePosition(ligne,col)
                 centre_trouve = True
+        col = 0
         ligne += 1
 
     return {CONST.NAME : nom, CONST.BOARD : plateau, CONST.CENTER : pos_centre, CONST.SYMMETRIES : symetrie}
