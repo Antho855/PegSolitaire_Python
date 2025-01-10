@@ -76,6 +76,7 @@ def construireJeu(nom : str) -> dict:
             if plateau[ligne][col] == None:
                 col += 1
 
+
             elif getPropertyPlateau(plateau, construirePosition(ligne, col)) == CONST.PEG:
                 col += 1
 
