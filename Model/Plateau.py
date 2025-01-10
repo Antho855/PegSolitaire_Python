@@ -390,6 +390,10 @@ def viderPositionPlateau(plateau : list[list[str, None]], position : dict[str, i
     return None
 
 
+def getDeplacementPlateau(plateau : list[list[str, None]], position_source : dict[str, int], position : dict[str, int]) -> dict:
+
+
+
 
 
 
