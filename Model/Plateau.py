@@ -236,12 +236,16 @@ def verifierPositionPlateau(plateau : list[list[dict[str,str] | None]], position
     :param position: La position à vérifier
     :return: Un booléen correpondant à la présence d'une case ou non à cette position
     """
+    dimension = getDimensionsPlateau(plateau)
 
     if type_plateau(plateau) is False:
         raise TypeError("verifierPositionPlateau : le premier paramètre n’est pas un plateau")
 
     if type_position(position) is False:
         raise TypeError("verifierPositionPlateau : le second paramètre n’est pas une position ")
+
+    if not(0 <= position[CONST.NLINE] < dimension[0]) or not(0 <= position[CONST.NCOL] < dimension[1]):
+        raise ValueError("verifierPositionPlateau : La position est en dehors du plateau")
 
     return plateau[position[CONST.NLINE]][position[CONST.NCOL]] != None
 
@@ -291,3 +295,102 @@ def afficherPlateau(plateau : list[list[dict[str,str] | None]]) -> None:
 
 
     return None
+
+
+def getBillePlateau(plateau : list[list[str, None]], position : dict[str, int]) -> dict[str, str]:
+    """
+    Retourne la bille à la position passée en paramètre
+
+    :param plateau: Le plateau à traiter
+    :param position: La position à traiter
+    :return: La bille à la position passée en paramètre
+    """
+
+
+    if not(verifierPositionPlateau(plateau, position)):
+        raise ValueError("getBillePlateau : La position est en dehors du plateau ")
+
+    if getPropertyPlateau(position) == CONST.EMPTY:
+        raise ValueError("getBillePlateau : Il n’y pas de bille en position donnée ")
+
+    return plateau[position[CONST.NLINE]][position[CONST.NCOL]]
+
+
+def setBillePlateau(plateau : list[list[str, None]], position : dict[str, int], bille : dict[str, str]) -> dict[str, str]:
+    """
+    Modifie la bille se trouvant à la position donnée en paramètre avec la bille
+    donnée en paramètre
+
+    :param plateau: Le plateau à traiter
+    :param position: La position à traiter
+    :param bille: La bille qu'on va placer
+    :return: La bille (ou le vide) remplacée
+    """
+
+    if not(verifierPositionPlateau(plateau, position)):
+        raise ValueError("setBillePlateau : La position est en dehors du plateau")
+
+    emplacement = plateau[position[CONST.NLINE]][position[CONST.NCOL]]
+    bille_remplace = emplacement
+    emplacement = bille
+
+    return bille_remplace
+
+
+def isBillePlateau(plateau : list[list[str, None]], position : dict[str, int]) -> bool:
+    """
+    Retourne si il y a une bille à la position donnée
+
+    :param plateau: Le plateau à traiter
+    :param position: La position à traiter
+    :return: Un booléen attestant de la présence de la bille (True) ou non (False)
+    """
+
+    if not(type_plateau(plateau)):
+        raise TypeError("isBillePlateau : Le 1er paramètre n'est pas un plateau")
+
+    if not(type_position(position)):
+        raise TypeError("isBillePlateau : Le 2nd paramètre n'est pas une position")
+
+    emplacement = plateau[position[CONST.NLINE]][position[CONST.NCOL]]
+
+    return emplacement != None and emplacement[CONST.PROPERTY] == CONST.PEG
+
+
+def isPositionVidePlateau(plateau : list[list[str, None]], position : dict[str, int]) -> bool:
+    """
+    Retourne si la position passée en paramètre est vide
+
+    :param plateau: Le plateau à traiter
+    :param position: La position à traiter
+    :return: Un booléen attestant d'une case vide (True) ou non (False)
+    """
+
+    if not(verifierPositionPlateau(plateau, position)):
+        raise ValueError("isPositionVidePlateau : La position est en dehors du plateau")
+
+    return getPropertyPlateau(plateau, position) == CONST.EMPTY
+
+
+def viderPositionPlateau(plateau : list[list[str, None]], position : dict[str, int]) -> None:
+    """
+    Vide la case à la position donnée
+
+    :param plateau: Le plateau à traiter
+    :param position: La position où la bille sera vide
+    :return: Rien
+    """
+
+    if not(verifierPositionPlateau(plateau, position)):
+        raise ValueError("viderPositionPlateau : La position est en dehors du plateau ")
+
+    emplacement = plateau[position[CONST.NLINE]][position[CONST.NCOL]]
+    emplacement[CONST.PROPERTY] = CONST.EMPTY
+
+    return None
+
+
+
+
+
+
