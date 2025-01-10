@@ -60,11 +60,12 @@ def construireCouple(position: dict, bille: dict) -> tuple[tuple[int, int], str]
     :return: Couple (position, bille) non modifiable
     :raise TypeError: Si un des paramètres n'est pas du bon type
     """
-    if not type_position(position):
-        raise TypeError("Le premier paramètre n'est pas une position")
-    if not type_bille(bille):
-        raise TypeError("Le second paramètre n'est pas une bille")
-    return positionToTuple(position), getPropertyBille(bille)
+    if not type_position(position): # Vérifie si le premier paramètre correpsons à une position
+        raise TypeError("construireCouple : Le premier paramètre n'est pas une position")
+    if not type_bille(bille): # Vérifie si le second paramètre correspond à une bille
+        raise TypeError("construireCouple : Le second paramètre n'est pas une bille")
+
+    return (positionToTuple(position), getPropertyBille(bille))
 
 
 def getTuplePositionCouple(couple: tuple[tuple[int, int], str]) -> tuple[int, int]:
