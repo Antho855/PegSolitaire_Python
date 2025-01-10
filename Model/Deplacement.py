@@ -73,3 +73,45 @@ def construireDeplacement(couple : tuple[tuple[int, int], str], position : dict[
             raise TypeError("construireDeplacement : le troisième paramètre n’est pas une liste de couples. ")
 
     return {CONST.SRC : couple, CONST.DST : positionToTuple(position), CONST.RM_LST : liste_couple}
+
+
+def getSourcePositionDeplacement(deplacement : dict) -> dict[str, int]:
+    """
+    Donne la position de la source du déplacement
+
+    :param deplacement: Le déplacement à traiter
+    :return: Le dictionnaire correspondant à la position de la source
+    """
+
+    if not(type_deplacement(deplacement)): # Vérifie si c'est un déplacement 'correct'
+        raise TypeError(" getSourcePositionDeplacement : le paramètre n’est pas un déplacemen")
+
+    return tupleToPosition(deplacement[CONST.SRC][0]) # Transforme en dictionnaire la position de la source
+
+
+def getDestinationPositionDeplacement(deplacement : dict) -> dict[str, int]:
+    """
+    Donne la position de la destination
+
+    :param deplacement: Le déplacement à traiter
+    :return: Le dictionnaire correspondant à la position de destination
+    """
+
+    if not(type_deplacement(deplacement)): # Vérifie si c'est un déplacement 'correct'
+        raise TypeError("getDestinationPositionDeplacement : le paramètre n’est pas un déplacement")
+
+    return tupleToPosition(deplacement[CONST.DST]) # Transforme en dictionnaire la position de la destination
+
+
+def getListePositionsASupprimerDeplacement(deplacement : dict) -> dict[str, int]:
+    """
+    Donne la liste des positions des bille à supprimer
+
+    :param deplacement: Le déplacement à traiter
+    :return: La liste des positions à supprimer
+    """
+
+    if not(type_deplacement(deplacement)): # Vérifie si c'est un déplacement 'correct'
+        raise TypeError("getListePositionsASupprimerDeplacement : le paramètre n’est pas un déplacement")
+
+    return [tupleToPosition(element[0]) for element in deplacement[CONST.RM_LST]] # Liste des positions à supprimer transformées en dictionnaire
