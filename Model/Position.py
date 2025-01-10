@@ -99,7 +99,30 @@ def getColonnePosition(position : dict[str, int]) -> int:
     return position[CONST.NCOL]
 
 
+def positionToTuple(position : dict[str, int]) -> tuple[int, int]:
+    """
+    Renvoie la position sous la forme de tuple
+
+    :param position: Le dictionnaire représentant la position
+    :return: Le tuple représentant la position
+    """
+
+    if type_position(position) is False: # Verifie si le dictionnaire correspond à une position
+        raise TypeError("positionToTuple : Le paramètre n’est pas une position ")
+
+    return (position[CONST.NLINE], position[CONST.NCOL])
 
 
+def tupleToPosition(position : tuple[int, int]) -> dict[str, int]:
+    """
+    Tranforme un tuple de position en un dictionnaire
 
+    :param position: Le tuple représentant la position
+    :return: La positions sous la forme d'un dictionnaire
+    """
+
+    if type_tuple_position(position) is False: # Vérifie si le tuple correpsond à une position
+        raise TypeError("tupleToPosition : Le paramètre ne correspond pas à une position")
+
+    return construirePosition(position[0], position[1])
 
