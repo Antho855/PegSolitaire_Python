@@ -413,17 +413,17 @@ def getDeplacementPlateau(plateau : list[list[str, None]], position_source : dic
                 col_centre = (position_source[CONST.NCOL] + position[CONST.NCOL]) // 2
                 pos_centre = construirePosition(position[CONST.NLINE], col_centre)
 
-                if  difference == 2 and getPropertyPlateau(plateau, pos_centre) == CONST.PEG: # Vérifie si il n'y a une case de différence et que celle-ci soit une bille
+                if  difference == 2 and getPropertyPlateau(plateau, pos_centre) == CONST.PEG: # Vérifie s'il n'y a une case de différence et que celle-ci soit une bille
                     couple_source = construireCouple(position_source, construireBille(bille_a_deplacer))
                     liste_bille_sup = [construireCouple(pos_centre, construireBille())]
                     deplacement = construireDeplacement(couple_source, position, liste_bille_sup)
 
-            elif position_source[CONST.NCOL] == position[CONST.NCOL]: # Compare si les positions ont la même colonnes
+            elif position_source[CONST.NCOL] == position[CONST.NCOL]: # Compare si les positions ont la même colonne
                 difference = abs(position_source[CONST.NLINE] - position[CONST.NLINE])
                 lig_centre = (position_source[CONST.NLINE] + position[CONST.NLINE]) // 2
-                pos_centre = construirePosition(position[CONST.NCOL], lig_centre)
+                pos_centre = construirePosition(lig_centre, position[CONST.NCOL])
 
-                if difference == 2 and getPropertyPlateau(plateau, pos_centre) == CONST.PEG: # Vérifie si il n'y a une case de différence et que celle-ci soit une bille
+                if difference == 2 and getPropertyPlateau(plateau, pos_centre) == CONST.PEG: # Vérifie s'il n'y a une case de différence et que celle-ci soit une bille
                     couple_source = construireCouple(position_source, construireBille(bille_a_deplacer))
                     liste_bille_sup = [construireCouple(pos_centre, construireBille())]
                     deplacement = construireDeplacement(couple_source, position, liste_bille_sup)
