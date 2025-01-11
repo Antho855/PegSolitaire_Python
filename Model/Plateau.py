@@ -235,7 +235,6 @@ def verifierPositionPlateau(plateau: list[list[dict[str, str] | None]], position
     :param position: La position à vérifier
     :return: Un booléen correpondant à la présence d'une case ou non à cette position
     """
-    dimension = getDimensionsPlateau(plateau)
 
     if type_plateau(plateau) is False:
         raise TypeError("verifierPositionPlateau : le premier paramètre n’est pas un plateau")
@@ -243,10 +242,15 @@ def verifierPositionPlateau(plateau: list[list[dict[str, str] | None]], position
     if type_position(position) is False:
         raise TypeError("verifierPositionPlateau : le second paramètre n’est pas une position ")
 
-    if not (0 <= position[CONST.NLINE] < dimension[0]) or not (0 <= position[CONST.NCOL] < dimension[1]):
-        raise ValueError("verifierPositionPlateau : La position est en dehors du plateau")
+    lin = getLignePosition(position)
+    col = getColonnePosition(position)
 
-    return plateau[position[CONST.NLINE]][position[CONST.NCOL]] != None
+    if ((lin > -1 and lin < len(plateau)) and (col > -1 and col < len(plateau[0]))) and type_bille(plateau[lin][col]):
+        res = True
+    else:
+        res = False
+
+    return res
 
 
 def getPropertyPlateau(plateau: list[list[dict[str, str] | None]], position: dict) -> str:
@@ -257,12 +261,15 @@ def getPropertyPlateau(plateau: list[list[dict[str, str] | None]], position: dic
     :param position: La position à traiter
     :return: La propriété de la bille en str
     """
-    dimension = getDimensionsPlateau(plateau)
-
-    if not (verifierPositionPlateau(plateau, position)):
+    # Vérifier si la position est valide
+    if not verifierPositionPlateau(plateau, position):
         raise ValueError("getPropertyPlateau : La position est en dehors du plateau")
 
-    return plateau[position[CONST.NLINE]][position[CONST.NCOL]][CONST.PROPERTY]
+    # Récupérer la bille à la position donnée
+    bille = plateau[position[CONST.NLINE]][position[CONST.NCOL]]
+
+    # Retourner la propriété de la bille ou du vide
+    return bille[CONST.PROPERTY]
 
 
 def afficherPlateau(plateau: list[list[dict[str, str] | None]]) -> None:
@@ -307,7 +314,7 @@ def getBillePlateau(plateau: list[list[str, None]], position: dict[str, int]) ->
     if not (verifierPositionPlateau(plateau, position)):
         raise ValueError("getBillePlateau : La position est en dehors du plateau ")
 
-    if getPropertyPlateau(position) == CONST.EMPTY:
+    if getPropertyPlateau(plateau, position) == CONST.EMPTY:
         raise ValueError("getBillePlateau : Il n’y pas de bille en position donnée ")
 
     return plateau[position[CONST.NLINE]][position[CONST.NCOL]]
@@ -327,9 +334,8 @@ def setBillePlateau(plateau: list[list[str, None]], position: dict[str, int], bi
     if not (verifierPositionPlateau(plateau, position)):
         raise ValueError("setBillePlateau : La position est en dehors du plateau")
 
-    emplacement = plateau[position[CONST.NLINE]][position[CONST.NCOL]]
-    bille_remplace = emplacement
-    emplacement = bille
+    bille_remplace = getBillePlateau(plateau, position)
+    plateau[position[CONST.NLINE]][position[CONST.NCOL]] = bille
 
     return bille_remplace
 
@@ -510,7 +516,7 @@ def chercherDeplacementsPlateau(plateau: list[list[str, None]]) -> list[dict] | 
                     centre = construirePosition(li_milieu, co_milieu)
                     destination = construirePosition(li_2, co_2)
 
-                    if (0 <= li_2 < dimension[0] and 0 <= co_2 < dimension[1]) and type(getDeplacementPlateau(plateau, source, destination)) == dict:
+                    if (0 <= li_2 < dimension[0] and 0 <= co_2 < dimension[1]) and getDeplacementPlateau(plateau, source, destination) != None:
                         mouvements.append(construireDeplacement(construireCouple(source, CONST.PEG), destination, [construireCouple(centre, construireBille())]))
 
     return mouvements
