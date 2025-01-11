@@ -61,9 +61,9 @@ def construirePlateauAnglais() -> list[list[dict[str, str], str]]:
 
     plateau = []
 
-    for li in range(7): # 7 lignes
+    for li in range(7):  # 7 lignes
         ligne = []
-        for co in range(7): # 7 colonnes
+        for co in range(7):  # 7 colonnes
             if (li, co) == (3, 3):  # Coordonnées du centre
                 ligne.append(construireBille(CONST.EMPTY))
             elif (li in range(2, 5) or co in range(2, 5)):
@@ -76,7 +76,7 @@ def construirePlateauAnglais() -> list[list[dict[str, str], str]]:
     return plateau
 
 
-def construirePlateauAllemand() -> list[list[dict[str,str], str]]:
+def construirePlateauAllemand() -> list[list[dict[str, str], str]]:
     """
     Crée un plateau allemand
         #  . . . 0 0 0 . . .
@@ -93,10 +93,10 @@ def construirePlateauAllemand() -> list[list[dict[str,str], str]]:
 
     plateau = []
 
-    for li in range(9): # 9 lignes
+    for li in range(9):  # 9 lignes
         ligne = []
-        for co in range(9): # 9 colonnes
-            if (li, co) == (4, 4): # Coordonnées de la case vide
+        for co in range(9):  # 9 colonnes
+            if (li, co) == (4, 4):  # Coordonnées de la case vide
                 ligne.append(construireBille(CONST.EMPTY))
             elif (li in range(3, 6) or co in range(3, 6)):
                 # Remplissage de billes de la ligne 3 à 5 et de la colonne 3 à 5
@@ -108,7 +108,7 @@ def construirePlateauAllemand() -> list[list[dict[str,str], str]]:
     return plateau
 
 
-def construirePlateauEurope() -> list[list[dict[str,str], str]]:
+def construirePlateauEurope() -> list[list[dict[str, str], str]]:
     """
     Crée un plateau européen:
         #  . . 0 0 0 . .
@@ -124,11 +124,11 @@ def construirePlateauEurope() -> list[list[dict[str,str], str]]:
 
     plateau = []
 
-    for li in range(7): # 7 lignes
+    for li in range(7):  # 7 lignes
         ligne = []
-        for co in range(7): # 7 colonnes
+        for co in range(7):  # 7 colonnes
             if li == 0 or li == 6:  # 1er et dernière lignes
-                if 2 <= co <= 4: # Colonnes 2 à 4
+                if 2 <= co <= 4:  # Colonnes 2 à 4
                     ligne.append(construireBille(CONST.PEG))
                 else:
                     ligne.append(None)
@@ -138,7 +138,7 @@ def construirePlateauEurope() -> list[list[dict[str,str], str]]:
                 else:
                     ligne.append(None)
             elif li in [2, 3, 4]:
-                if li == 2 and co == 3: # Coordonnées de la case vide
+                if li == 2 and co == 3:  # Coordonnées de la case vide
                     ligne.append(construireBille(CONST.EMPTY))
                 else:
                     ligne.append(construireBille(CONST.PEG))
@@ -149,7 +149,7 @@ def construirePlateauEurope() -> list[list[dict[str,str], str]]:
     return plateau
 
 
-def construirePlateauAsymetrique() -> list[list[dict[str,str], str]]:
+def construirePlateauAsymetrique() -> list[list[dict[str, str], str]]:
     """
     Crée un plateau asymetrique:
         #  . . 0 0 0 . . .
@@ -165,10 +165,10 @@ def construirePlateauAsymetrique() -> list[list[dict[str,str], str]]:
     """
     plateau = []
 
-    for li in range(8): # 8 lignes
+    for li in range(8):  # 8 lignes
         ligne = []
-        for co in range(8): # 8 colonnes
-            if (li, co) == (4, 3): # Coordonnées de la case vide
+        for co in range(8):  # 8 colonnes
+            if (li, co) == (4, 3):  # Coordonnées de la case vide
                 ligne.append(construireBille(CONST.EMPTY))
             elif (li in range(3, 6) or co in range(2, 5)):
                 ligne.append(construireBille(CONST.PEG))
@@ -179,7 +179,7 @@ def construirePlateauAsymetrique() -> list[list[dict[str,str], str]]:
     return plateau
 
 
-def construirePlateauDiamant() -> list[list[dict[str,str], str]]:
+def construirePlateauDiamant() -> list[list[dict[str, str], str]]:
     """
     Crée un plateau diamant:
         #  . . . . 0 . . . .
@@ -198,23 +198,22 @@ def construirePlateauDiamant() -> list[list[dict[str,str], str]]:
     plateau = []
     hauteur = 9
 
-    for i in range(1, hauteur+1, 2): # Partie supérieur du losange dont la ligne centrale
+    for i in range(1, hauteur + 1, 2):  # Partie supérieur du losange dont la ligne centrale
         espace = (hauteur - i) // 2
         ligne = [None] * espace + [construireBille(CONST.PEG)] * i + [None] * espace
         plateau.append(ligne)
-        if i == 9: # Placement de la case vide
+        if i == 9:  # Placement de la case vide
             ligne[4] = construireBille(CONST.EMPTY)
 
-    for i in range(hauteur -2, 0, -2): # Partie indérieur du losange
-        espace = (hauteur - i) //2
+    for i in range(hauteur - 2, 0, -2):  # Partie indérieur du losange
+        espace = (hauteur - i) // 2
         ligne = [None] * espace + [construireBille(CONST.PEG)] * i + [None] * espace
         plateau.append(ligne)
-
 
     return plateau
 
 
-def getDimensionsPlateau(plateau : list[list[dict[str,str] | None]]) -> tuple[int, int]:
+def getDimensionsPlateau(plateau: list[list[dict[str, str] | None]]) -> tuple[int, int]:
     """
     Donne les dimensions du plateau
 
@@ -228,7 +227,7 @@ def getDimensionsPlateau(plateau : list[list[dict[str,str] | None]]) -> tuple[in
     return (len(plateau), len(plateau[0]))
 
 
-def verifierPositionPlateau(plateau : list[list[dict[str,str] | None]], position : dict) -> bool:
+def verifierPositionPlateau(plateau: list[list[dict[str, str] | None]], position: dict) -> bool:
     """
     Verifie si la position donnée est bien une case jouable
 
@@ -244,13 +243,13 @@ def verifierPositionPlateau(plateau : list[list[dict[str,str] | None]], position
     if type_position(position) is False:
         raise TypeError("verifierPositionPlateau : le second paramètre n’est pas une position ")
 
-    if not(0 <= position[CONST.NLINE] < dimension[0]) or not(0 <= position[CONST.NCOL] < dimension[1]):
+    if not (0 <= position[CONST.NLINE] < dimension[0]) or not (0 <= position[CONST.NCOL] < dimension[1]):
         raise ValueError("verifierPositionPlateau : La position est en dehors du plateau")
 
     return plateau[position[CONST.NLINE]][position[CONST.NCOL]] != None
 
 
-def getPropertyPlateau(plateau : list[list[dict[str,str] | None]], position : dict) -> str:
+def getPropertyPlateau(plateau: list[list[dict[str, str] | None]], position: dict) -> str:
     """
     Donne la propriété de la bille (case)
 
@@ -260,13 +259,13 @@ def getPropertyPlateau(plateau : list[list[dict[str,str] | None]], position : di
     """
     dimension = getDimensionsPlateau(plateau)
 
-    if not(verifierPositionPlateau(plateau, position)):
+    if not (verifierPositionPlateau(plateau, position)):
         raise ValueError("getPropertyPlateau : La position est en dehors du plateau")
 
     return plateau[position[CONST.NLINE]][position[CONST.NCOL]][CONST.PROPERTY]
 
 
-def afficherPlateau(plateau : list[list[dict[str,str] | None]]) -> None:
+def afficherPlateau(plateau: list[list[dict[str, str] | None]]) -> None:
     """
     Crée une version visuelle du plateau
 
@@ -277,7 +276,7 @@ def afficherPlateau(plateau : list[list[dict[str,str] | None]]) -> None:
     alphabet = ["A", "B", "C", "D", "E", "F", "G", "H", "I"]
     dimension = getDimensionsPlateau(plateau)
 
-    for li in range(dimension[0]): # Les lignes du plateau
+    for li in range(dimension[0]):  # Les lignes du plateau
         ch = alphabet[li]
         for co in range(dimension[1]):
             if verifierPositionPlateau(plateau, construirePosition(li, co)) is False:
@@ -289,15 +288,14 @@ def afficherPlateau(plateau : list[list[dict[str,str] | None]]) -> None:
         print(ch)
 
     ch = " "
-    for i in range(1, dimension[0] +1): # La dernière lignes avec les chiffres
+    for i in range(1, dimension[0] + 1):  # La dernière lignes avec les chiffres
         ch += " " + str(i)
     print(ch)
-
 
     return None
 
 
-def getBillePlateau(plateau : list[list[str, None]], position : dict[str, int]) -> dict[str, str]:
+def getBillePlateau(plateau: list[list[str, None]], position: dict[str, int]) -> dict[str, str]:
     """
     Retourne la bille à la position passée en paramètre
 
@@ -306,8 +304,7 @@ def getBillePlateau(plateau : list[list[str, None]], position : dict[str, int]) 
     :return: La bille à la position passée en paramètre
     """
 
-
-    if not(verifierPositionPlateau(plateau, position)):
+    if not (verifierPositionPlateau(plateau, position)):
         raise ValueError("getBillePlateau : La position est en dehors du plateau ")
 
     if getPropertyPlateau(position) == CONST.EMPTY:
@@ -316,7 +313,7 @@ def getBillePlateau(plateau : list[list[str, None]], position : dict[str, int]) 
     return plateau[position[CONST.NLINE]][position[CONST.NCOL]]
 
 
-def setBillePlateau(plateau : list[list[str, None]], position : dict[str, int], bille : dict[str, str]) -> dict[str, str]:
+def setBillePlateau(plateau: list[list[str, None]], position: dict[str, int], bille: dict[str, str]) -> dict[str, str]:
     """
     Modifie la bille se trouvant à la position donnée en paramètre avec la bille
     donnée en paramètre
@@ -327,7 +324,7 @@ def setBillePlateau(plateau : list[list[str, None]], position : dict[str, int], 
     :return: La bille (ou le vide) remplacée
     """
 
-    if not(verifierPositionPlateau(plateau, position)):
+    if not (verifierPositionPlateau(plateau, position)):
         raise ValueError("setBillePlateau : La position est en dehors du plateau")
 
     emplacement = plateau[position[CONST.NLINE]][position[CONST.NCOL]]
@@ -337,7 +334,7 @@ def setBillePlateau(plateau : list[list[str, None]], position : dict[str, int], 
     return bille_remplace
 
 
-def isBillePlateau(plateau : list[list[str, None]], position : dict[str, int]) -> bool:
+def isBillePlateau(plateau: list[list[str, None]], position: dict[str, int]) -> bool:
     """
     Retourne si il y a une bille à la position donnée
 
@@ -346,10 +343,10 @@ def isBillePlateau(plateau : list[list[str, None]], position : dict[str, int]) -
     :return: Un booléen attestant de la présence de la bille (True) ou non (False)
     """
 
-    if not(type_plateau(plateau)):
+    if not (type_plateau(plateau)):
         raise TypeError("isBillePlateau : Le 1er paramètre n'est pas un plateau")
 
-    if not(type_position(position)):
+    if not (type_position(position)):
         raise TypeError("isBillePlateau : Le 2nd paramètre n'est pas une position")
 
     emplacement = plateau[position[CONST.NLINE]][position[CONST.NCOL]]
@@ -357,7 +354,7 @@ def isBillePlateau(plateau : list[list[str, None]], position : dict[str, int]) -
     return emplacement != None and emplacement[CONST.PROPERTY] == CONST.PEG
 
 
-def isPositionVidePlateau(plateau : list[list[str, None]], position : dict[str, int]) -> bool:
+def isPositionVidePlateau(plateau: list[list[str, None]], position: dict[str, int]) -> bool:
     """
     Retourne si la position passée en paramètre est vide
 
@@ -366,13 +363,13 @@ def isPositionVidePlateau(plateau : list[list[str, None]], position : dict[str, 
     :return: Un booléen attestant d'une case vide (True) ou non (False)
     """
 
-    if not(verifierPositionPlateau(plateau, position)):
+    if not (verifierPositionPlateau(plateau, position)):
         raise ValueError("isPositionVidePlateau : La position est en dehors du plateau")
 
     return getPropertyPlateau(plateau, position) == CONST.EMPTY
 
 
-def viderPositionPlateau(plateau : list[list[str, None]], position : dict[str, int]) -> None:
+def viderPositionPlateau(plateau: list[list[str, None]], position: dict[str, int]) -> None:
     """
     Vide la case à la position donnée
 
@@ -381,7 +378,7 @@ def viderPositionPlateau(plateau : list[list[str, None]], position : dict[str, i
     :return: Rien
     """
 
-    if not(verifierPositionPlateau(plateau, position)):
+    if not (verifierPositionPlateau(plateau, position)):
         raise ValueError("viderPositionPlateau : La position est en dehors du plateau ")
 
     emplacement = plateau[position[CONST.NLINE]][position[CONST.NCOL]]
@@ -390,7 +387,8 @@ def viderPositionPlateau(plateau : list[list[str, None]], position : dict[str, i
     return None
 
 
-def getDeplacementPlateau(plateau : list[list[str, None]], position_source : dict[str, int], position : dict[str, int]) -> dict:
+def getDeplacementPlateau(plateau: list[list[str, None]], position_source: dict[str, int],
+                          position: dict[str, int]) -> dict:
     """
     Renvoie le déplacement correspondant aux paramètres (source, destination)
 
@@ -400,30 +398,31 @@ def getDeplacementPlateau(plateau : list[list[str, None]], position_source : dic
     :return: Le déplacement correspondant sous la forme d'un dictionnaire
     """
 
-
     deplacement = None
     bille_a_deplacer = getPropertyPlateau(plateau, position_source)
 
-    if  bille_a_deplacer == CONST.PEG: # Vérifie si la position source a bien une bille
+    if bille_a_deplacer == CONST.PEG:  # Vérifie si la position source a bien une bille
 
-        if getPropertyPlateau(plateau, position) == CONST.EMPTY: # Vérifie si la position de destination est bien vide
+        if getPropertyPlateau(plateau, position) == CONST.EMPTY:  # Vérifie si la position de destination est bien vide
 
-            if position_source[CONST.NLINE] == position[CONST.NLINE]: # Compare si les positions ont la même ligne
+            if position_source[CONST.NLINE] == position[CONST.NLINE]:  # Compare si les positions ont la même ligne
                 difference = abs(position_source[CONST.NCOL] - position[CONST.NCOL])
                 col_centre = (position_source[CONST.NCOL] + position[CONST.NCOL]) // 2
                 pos_centre = construirePosition(position[CONST.NLINE], col_centre)
 
-                if  difference == 2 and getPropertyPlateau(plateau, pos_centre) == CONST.PEG: # Vérifie s'il n'y a une case de différence et que celle-ci soit une bille
+                if difference == 2 and getPropertyPlateau(plateau,
+                                                          pos_centre) == CONST.PEG:  # Vérifie s'il n'y a une case de différence et que celle-ci soit une bille
                     couple_source = construireCouple(position_source, construireBille(bille_a_deplacer))
                     liste_bille_sup = [construireCouple(pos_centre, construireBille())]
                     deplacement = construireDeplacement(couple_source, position, liste_bille_sup)
 
-            elif position_source[CONST.NCOL] == position[CONST.NCOL]: # Compare si les positions ont la même colonne
+            elif position_source[CONST.NCOL] == position[CONST.NCOL]:  # Compare si les positions ont la même colonne
                 difference = abs(position_source[CONST.NLINE] - position[CONST.NLINE])
                 lig_centre = (position_source[CONST.NLINE] + position[CONST.NLINE]) // 2
                 pos_centre = construirePosition(lig_centre, position[CONST.NCOL])
 
-                if difference == 2 and getPropertyPlateau(plateau, pos_centre) == CONST.PEG: # Vérifie s'il n'y a une case de différence et que celle-ci soit une bille
+                if difference == 2 and getPropertyPlateau(plateau,
+                                                          pos_centre) == CONST.PEG:  # Vérifie s'il n'y a une case de différence et que celle-ci soit une bille
                     couple_source = construireCouple(position_source, construireBille(bille_a_deplacer))
                     liste_bille_sup = [construireCouple(pos_centre, construireBille())]
                     deplacement = construireDeplacement(couple_source, position, liste_bille_sup)
@@ -431,7 +430,7 @@ def getDeplacementPlateau(plateau : list[list[str, None]], position_source : dic
     return deplacement
 
 
-def appliquerDeplacementPlateau(plateau : list[list[str, None]], deplacement : dict) -> None:
+def appliquerDeplacementPlateau(plateau: list[list[str, None]], deplacement: dict) -> None:
     """
     Applique le déplacement passé en paramètre
 
@@ -453,10 +452,36 @@ def appliquerDeplacementPlateau(plateau : list[list[str, None]], deplacement : d
     case_source[CONST.PROPERTY] = CONST.EMPTY
     case_dest[CONST.PROPERTY] = CONST.PEG
 
-
-    for pos in pos_bille_sup: # Vide les cases des billes de la liste
+    # Vide les cases des billes de la liste
+    for pos in pos_bille_sup:
         case = plateau[pos[CONST.NLINE]][pos[CONST.NCOL]]
         case[CONST.PROPERTY] = CONST.EMPTY
 
     return None
 
+
+def annulerDeplacementPlateau(plateau: list[list[str, None]], deplacement: dict) -> None:
+    """
+    Annule le déplacement passé en paramètre
+
+    :param plateau: Le plateau à traiter
+    :param deplacement: Le déplacement à annuler
+    :return: Rien
+    """
+
+    # Identifie toutes les positions prises en compte dans le déplacement
+    position_source = getSourcePositionDeplacement(deplacement)
+    position = getDestinationPositionDeplacement(deplacement)
+    position_bille_sup = getListePositionsASupprimerDeplacement(deplacement)
+
+    # Rajoute les billes de la liste des positions
+    for pos in position_bille_sup:
+        plateau[pos[CONST.NLINE]][pos[CONST.NCOL]][CONST.PROPERTY] = CONST.PEG
+
+    # Retire la bille de la destination du déplacement
+    plateau[position[CONST.NLINE]][position[CONST.NCOL]][CONST.PROPERTY] = CONST.EMPTY
+
+    # Rajoute la bille de la source du déplacement
+    plateau[position_source[CONST.NLINE]][position_source[CONST.NCOL]][CONST.PROPERTY] = CONST.PEG
+
+    return None
