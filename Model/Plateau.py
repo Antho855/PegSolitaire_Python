@@ -391,10 +391,72 @@ def viderPositionPlateau(plateau : list[list[str, None]], position : dict[str, i
 
 
 def getDeplacementPlateau(plateau : list[list[str, None]], position_source : dict[str, int], position : dict[str, int]) -> dict:
+    """
+    Renvoie le déplacement correspondant aux paramètres (source, destination)
+
+    :param plateau: Le plateau à traiter
+    :param position_source: La position de la bille source
+    :param position: La position de destination
+    :return: Le déplacement correspondant sous la forme d'un dictionnaire
+    """
 
 
+    deplacement = None
+    bille_a_deplacer = getPropertyPlateau(plateau, position_source)
+
+    if  bille_a_deplacer == CONST.PEG: # Vérifie si la position source a bien une bille
+
+        if getPropertyPlateau(plateau, position) == CONST.EMPTY: # Vérifie si la position de destination est bien vide
+
+            if position_source[CONST.NLINE] == position[CONST.NLINE]: # Compare si les positions ont la même ligne
+                difference = abs(position_source[CONST.NCOL] - position[CONST.NCOL])
+                col_centre = (position_source[CONST.NCOL] + position[CONST.NCOL]) // 2
+                pos_centre = construirePosition(position[CONST.NLINE], col_centre)
+
+                if  difference == 2 and getPropertyPlateau(plateau, pos_centre) == CONST.PEG: # Vérifie si il n'y a une case de différence et que celle-ci soit une bille
+                    couple_source = construireCouple(position_source, construireBille(bille_a_deplacer))
+                    liste_bille_sup = [construireCouple(pos_centre, construireBille())]
+                    deplacement = construireDeplacement(couple_source, position, liste_bille_sup)
+
+            elif position_source[CONST.NCOL] == position[CONST.NCOL]: # Compare si les positions ont la même colonnes
+                difference = abs(position_source[CONST.NLINE] - position[CONST.NLINE])
+                lig_centre = (position_source[CONST.NLINE] + position[CONST.NLINE]) // 2
+                pos_centre = construirePosition(position[CONST.NCOL], lig_centre)
+
+                if difference == 2 and getPropertyPlateau(plateau, pos_centre) == CONST.PEG: # Vérifie si il n'y a une case de différence et que celle-ci soit une bille
+                    couple_source = construireCouple(position_source, construireBille(bille_a_deplacer))
+                    liste_bille_sup = [construireCouple(pos_centre, construireBille())]
+                    deplacement = construireDeplacement(couple_source, position, liste_bille_sup)
+
+    return deplacement
 
 
+def appliquerDeplacementPlateau(plateau : list[list[str, None]], deplacement : dict) -> None:
+    """
+    Applique le déplacement passé en paramètre
+
+    :param plateau: Le plateau à traiter
+    :param deplacement: Le déplacement à exécuter
+    :return: Rien
+    """
+
+    # Obtenir les différentes positions impliquées dans le déplacement
+    pos_source = getSourcePositionDeplacement(deplacement)
+    pos_dest = getDestinationPositionDeplacement(deplacement)
+    pos_bille_sup = getListePositionsASupprimerDeplacement(deplacement)
+
+    # Obtenir les cases correspondantes aux positions
+    case_source = plateau[pos_source[CONST.NLINE]][pos_source[CONST.NCOL]]
+    case_dest = plateau[pos_dest[CONST.NLINE]][pos_dest[CONST.NCOL]]
+
+    # Fais les manipulations sur les billes des différentes positions
+    case_source[CONST.PROPERTY] = CONST.EMPTY
+    case_dest[CONST.PROPERTY] = CONST.PEG
 
 
+    for pos in pos_bille_sup: # Vide les cases des billes de la liste
+        case = plateau[pos[CONST.NLINE]][pos[CONST.NCOL]]
+        case[CONST.PROPERTY] = CONST.EMPTY
+
+    return None
 
