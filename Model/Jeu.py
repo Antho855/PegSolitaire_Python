@@ -132,3 +132,18 @@ def getSymetriesJeu(jeu : dict) -> str:
 
     return jeu[CONST.SYMMETRIES]
 
+
+def getScoreJeu(jeu : dict) -> int:
+    """
+    Retourne le score du jeu
+
+    :param jeu: Le jeu à traiter
+    :return: Le score sous la forme d'un entier
+    """
+
+    if not(type_jeu(jeu)):
+        raise TypeError("getScoreJeu : le paramètre n’est pas un jeu ")
+
+    return getScorePlateau(jeu[CONST.BOARD], jeu[CONST.CENTER])
+
+

@@ -491,7 +491,7 @@ def annulerDeplacementPlateau(plateau: list[list[str, None]], deplacement: dict)
     return None
 
 
-def chercherDeplacementsPlateau(plateau: list[list[str, None]]) -> list[dict] | list:
+def cherchrDeplacementsPlateau(plateau: list[list[str, None]]) -> list[dict] | list:
     """
     Renvoie l'ensemble des déplacements possibles
 
@@ -520,3 +520,32 @@ def chercherDeplacementsPlateau(plateau: list[list[str, None]]) -> list[dict] | 
                         mouvements.append(construireDeplacement(construireCouple(source, CONST.PEG), destination, [construireCouple(centre, construireBille())]))
 
     return mouvements
+
+
+def getScorePlateau(plateau : list[list[str, None]], centre : dict[str, int]) -> int:
+    """
+    Renvoie le score du plateau
+
+    :param plateau: Le plateau à traiter
+    :param centre: La position du 'centre'
+    :return: Le score correspondant à un entier
+    """
+
+    if not(type_plateau(plateau)): # Vérifie si le premier paramètre est un plateau
+        raise TypeError("getScorePlateau : le premier paramètre n’est pas un plateau")
+
+    if not(type_position(centre)): # Vérifie si le second paramètre est une position
+        raise TypeError("getScorePlateau : le second paramètre n’est pas une position ")
+
+    score = 0
+    dimension = getDimensionsPlateau(plateau)
+
+    for li in range(dimension[0]):
+        for co in range(dimension[1]):
+            case = plateau[li][co]
+            if case != None:
+                if case[CONST.PROPERTY] == CONST.PEG:
+                    score += abs(li - centre[CONST.NLINE]) + abs(co - centre[CONST.NCOL])
+
+    return score
+
