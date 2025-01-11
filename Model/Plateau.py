@@ -410,8 +410,7 @@ def getDeplacementPlateau(plateau: list[list[str, None]], position_source: dict[
                 col_centre = (position_source[CONST.NCOL] + position[CONST.NCOL]) // 2
                 pos_centre = construirePosition(position[CONST.NLINE], col_centre)
 
-                if difference == 2 and getPropertyPlateau(plateau,
-                                                          pos_centre) == CONST.PEG:  # Vérifie s'il n'y a une case de différence et que celle-ci soit une bille
+                if difference == 2 and getPropertyPlateau(plateau,pos_centre) == CONST.PEG:  # Vérifie s'il n'y a une case de différence et que celle-ci soit une bille
                     couple_source = construireCouple(position_source, construireBille(bille_a_deplacer))
                     liste_bille_sup = [construireCouple(pos_centre, construireBille())]
                     deplacement = construireDeplacement(couple_source, position, liste_bille_sup)
@@ -421,8 +420,7 @@ def getDeplacementPlateau(plateau: list[list[str, None]], position_source: dict[
                 lig_centre = (position_source[CONST.NLINE] + position[CONST.NLINE]) // 2
                 pos_centre = construirePosition(lig_centre, position[CONST.NCOL])
 
-                if difference == 2 and getPropertyPlateau(plateau,
-                                                          pos_centre) == CONST.PEG:  # Vérifie s'il n'y a une case de différence et que celle-ci soit une bille
+                if difference == 2 and getPropertyPlateau(plateau, pos_centre) == CONST.PEG:  # Vérifie s'il n'y a une case de différence et que celle-ci soit une bille
                     couple_source = construireCouple(position_source, construireBille(bille_a_deplacer))
                     liste_bille_sup = [construireCouple(pos_centre, construireBille())]
                     deplacement = construireDeplacement(couple_source, position, liste_bille_sup)
@@ -485,3 +483,34 @@ def annulerDeplacementPlateau(plateau: list[list[str, None]], deplacement: dict)
     plateau[position_source[CONST.NLINE]][position_source[CONST.NCOL]][CONST.PROPERTY] = CONST.PEG
 
     return None
+
+
+def chercherDeplacementsPlateau(plateau: list[list[str, None]]) -> list[dict] | list:
+    """
+    Renvoie l'ensemble des déplacements possibles
+
+    :param plateau: Le plateau à traiter
+    :return: La liste de tous les déplacements possibles (ou une liste vide)
+    """
+
+    directions = [(-2, 0), (2, 0), (0, -2), (0, 2)]  # Haut, Bas, Gauche, Droite
+    mouvements = []
+    dimension = getDimensionsPlateau(plateau)
+
+    for li in range(dimension[0]):
+        for co in range(dimension[1]):
+            position = construirePosition(li, co)
+            if isBillePlateau(plateau, position):
+                for x, y in directions:
+                    li_2 = li + x
+                    co_2 = co + y
+                    li_milieu = li_2 // 2
+                    co_milieu = co_2 // 2
+                    source = construirePosition(li, co)
+                    centre = construirePosition(li_milieu, co_milieu)
+                    destination = construirePosition(li_2, co_2)
+
+                    if (0 <= li_2 < dimension[0] and 0 <= co_2 < dimension[1]) and type(getDeplacementPlateau(plateau, source, destination)) == dict:
+                        mouvements.append(construireDeplacement(construireCouple(source, CONST.PEG), destination, [construireCouple(centre, construireBille())]))
+
+    return mouvements
