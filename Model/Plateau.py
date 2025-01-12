@@ -512,12 +512,14 @@ def chercherDeplacementsPlateau(plateau: list[list[str, None]]) -> list[dict] | 
                     co_2 = co + y
                     li_milieu = li_2 // 2
                     co_milieu = co_2 // 2
-                    source = construirePosition(li, co)
                     centre = construirePosition(li_milieu, co_milieu)
                     destination = construirePosition(li_2, co_2)
 
-                    if (0 <= li_2 < dimension[0] and 0 <= co_2 < dimension[1]) and plateau[li_2][co_2] and plateau[li_milieu][co_milieu]:
-                        mouvements.append(construireDeplacement(construireCouple(source, construireBille()), destination, [construireCouple(centre, construireBille())]))
+                    if (0 <= li_2 < dimension[0] and 0 <= co_2 < dimension[1]) and (0 <= li_milieu < dimension[0] and 0 <= co_milieu < dimension[1]):
+                        if plateau[li_2][co_2] != None and plateau[li_2][co_2][CONST.PROPERTY] == CONST.EMPTY:
+                            if plateau[li_milieu][co_milieu] != None and plateau[li_milieu][co_milieu][CONST.PROPERTY] == CONST.PEG:
+
+                                mouvements.append(construireDeplacement(construireCouple(position, construireBille()), destination, [construireCouple(centre, construireBille())]))
 
     return mouvements
 
