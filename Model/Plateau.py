@@ -499,29 +499,41 @@ def chercherDeplacementsPlateau(plateau: list[list[str, None]]) -> list[dict] | 
     :return: La liste de tous les déplacements possibles (ou une liste vide)
     """
 
-    directions = [(-2, 0), (2, 0), (0, -2), (0, 2)]  # Haut, Bas, Gauche, Droite
-    mouvements = []
-    dimension = getDimensionsPlateau(plateau)
+    deplacements_possibles = []
 
-    for li in range(dimension[0]):
-        for co in range(dimension[1]):
-            position = construirePosition(li, co)
-            if isBillePlateau(plateau, position):
-                for x, y in directions:
-                    li_2 = li + x
-                    co_2 = co + y
-                    li_milieu = li_2 // 2
-                    co_milieu = co_2 // 2
-                    centre = construirePosition(li_milieu, co_milieu)
-                    destination = construirePosition(li_2, co_2)
+    # Récupérer la liste des positions des billes du plateau
+    positions_billes = getPositionBillesPlateau(plateau)
 
-                    if (0 <= li_2 < dimension[0] and 0 <= co_2 < dimension[1]) and (0 <= li_milieu < dimension[0] and 0 <= co_milieu < dimension[1]):
-                        if not(isBillePlateau(plateau, destination)):
-                            if isBillePlateau(plateau, centre):
+    # Parcourir toutes les positions des billes
+    for position_source in positions_billes:
+        ligne, colonne = position_source
+        position_source_dict = construirePosition(ligne, colonne)
+        if isBillePlateau(plateau, position_source_dict):
+            # Rechercher les déplacements possibles dans les 4 directions
+            directions = [
+                (0, -2),  # Gauche
+                (0, 2),  # Droite
+                (-2, 0),  # Haut
+                (2, 0),  # Bas
+                (0, -3),  # Gauche (3 cases)
+                (0, 3),  # Droite (3 cases)
+                (-3, 0),  # Haut (3 cases)
+                (3, 0),  # Bas (3 cases)
+                (0, -4),  # Gauche (4 cases)
+                (0, 4),  # Droite (4 cases)
+                (-4, 0),  # Haut (4 cases)
+                (4, 0)  # Bas (4 cases)
+            ]
+            for direction in directions:
+                ligne_dst = ligne + direction[0]
+                colonne_dst = colonne + direction[1]
+                position_destination = construirePosition(ligne_dst, colonne_dst)
+                if verifierPositionPlateau(plateau, position_destination):
+                    deplacement = getDeplacementPlateau(plateau, position_source_dict, position_destination)
+                    if deplacement:
+                        deplacements_possibles.append(deplacement)
 
-                                mouvements.append(construireDeplacement(construireCouple(position, construireBille()), destination, [construireCouple(centre, construireBille())]))
-
-    return mouvements
+    return deplacements_possibles
 
 
 def getScorePlateau(plateau : list[list[str, None]], centre : dict[str, int]) -> int:
@@ -552,7 +564,7 @@ def getScorePlateau(plateau : list[list[str, None]], centre : dict[str, int]) ->
     return score
 
 
-def getPositionBillePlateau(plateau : list[list[str, None]]) -> list[tuple[int, int]]:
+def getPositionBillesPlateau(plateau : list[list[str, None]]) -> list[tuple[int, int]]:
     """
     Retourne la liste des positions des billes de ce plateau
 
@@ -604,10 +616,30 @@ def modifierPropertyPlateau(plateau : list[list[str, None]], lst : list[tuple[in
 
 def setModeAvancePlateau(plateau : list[list[str, None]], mode : str, pourcentage : float) -> None:
     """
+    Création du mode avancé 1
 
-    :param plateau:
-    :param mode:
-    :param pourcentage:
-    :return:
+    :param plateau: Le plateau à traiter
+    :param mode: Le mode à mettre en place
+    :param pourcentage: Le pourcentage permettant d'obtenir le nombre de billes spéciales
+    :return: Rien
     """
+
+    if not(type_plateau(plateau)):
+        raise TypeError("setModeAvancePlateau : le premier paramètre n’est pas un plateau")
+
+    if not(0 < pourcentage < 1):
+        raise ValueError("setModeAvancePlateau : le troisième paramètre doit être un pourcentage compris entre 0 et 1")
+
+    nb_alea = random() * pourcentage
+    lst_pos_bille = getPositionBillesPlateau(plateau)
+    shuffle(lst_pos_bille)
+    n = round(len(lst_pos_bille) * nb_alea)
+
+    if mode == CONST.ADVANCED_1_MODE:
+        modifierPropertyPlateau(plateau, lst_pos_bille, round(n*2/3), CONST.TWO, True)
+        modifierPropertyPlateau(plateau, lst_pos_bille, round(n*1/3), CONST.THREE, True)
+
+    return None
+
+
 
