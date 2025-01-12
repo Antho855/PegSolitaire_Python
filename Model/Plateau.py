@@ -592,3 +592,22 @@ def modifierPropertyPlateau(plateau : list[list[str, None]], lst : list[tuple[in
         pos = lst[len(lst)-1-modif]
         plateau[pos[0]][pos[1]][CONST.PROPERTY] = propriete
         if suppression:
+            directions = [(-1, 0), (1, 0), (0, -1), (0, 1)] # Haut, Bas, Gauche, Droite
+            for x, y in directions:
+                li = pos[0] + x
+                co = pos[1] + y
+                if (li, co) in lst:
+                    lst.remove((li, co))
+        modif += 1
+    return None
+
+
+def setModeAvancePlateau(plateau : list[list[str, None]], mode : str, pourcentage : float) -> None:
+    """
+
+    :param plateau:
+    :param mode:
+    :param pourcentage:
+    :return:
+    """
+
