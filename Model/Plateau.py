@@ -491,7 +491,7 @@ def annulerDeplacementPlateau(plateau: list[list[str, None]], deplacement: dict)
     return None
 
 
-def cherchrDeplacementsPlateau(plateau: list[list[str, None]]) -> list[dict] | list:
+def chercherDeplacementsPlateau(plateau: list[list[str, None]]) -> list[dict] | list:
     """
     Renvoie l'ensemble des déplacements possibles
 
@@ -516,8 +516,8 @@ def cherchrDeplacementsPlateau(plateau: list[list[str, None]]) -> list[dict] | l
                     centre = construirePosition(li_milieu, co_milieu)
                     destination = construirePosition(li_2, co_2)
 
-                    if (0 <= li_2 < dimension[0] and 0 <= co_2 < dimension[1]) and getDeplacementPlateau(plateau, source, destination) != None:
-                        mouvements.append(construireDeplacement(construireCouple(source, CONST.PEG), destination, [construireCouple(centre, construireBille())]))
+                    if (0 <= li_2 < dimension[0] and 0 <= co_2 < dimension[1]) and plateau[li_2][co_2] and plateau[li_milieu][co_milieu]:
+                        mouvements.append(construireDeplacement(construireCouple(source, construireBille()), destination, [construireCouple(centre, construireBille())]))
 
     return mouvements
 
