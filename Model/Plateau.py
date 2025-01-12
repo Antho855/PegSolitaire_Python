@@ -516,8 +516,8 @@ def chercherDeplacementsPlateau(plateau: list[list[str, None]]) -> list[dict] | 
                     destination = construirePosition(li_2, co_2)
 
                     if (0 <= li_2 < dimension[0] and 0 <= co_2 < dimension[1]) and (0 <= li_milieu < dimension[0] and 0 <= co_milieu < dimension[1]):
-                        if plateau[li_2][co_2] != None and plateau[li_2][co_2][CONST.PROPERTY] == CONST.EMPTY:
-                            if plateau[li_milieu][co_milieu] != None and plateau[li_milieu][co_milieu][CONST.PROPERTY] == CONST.PEG:
+                        if not(isBillePlateau(plateau, destination)):
+                            if isBillePlateau(plateau, centre):
 
                                 mouvements.append(construireDeplacement(construireCouple(position, construireBille()), destination, [construireCouple(centre, construireBille())]))
 
@@ -551,3 +551,44 @@ def getScorePlateau(plateau : list[list[str, None]], centre : dict[str, int]) ->
 
     return score
 
+
+def getPositionBillePlateau(plateau : list[list[str, None]]) -> list[tuple[int, int]]:
+    """
+    Retourne la liste des positions des billes de ce plateau
+
+    :param plateau: Le plateau à traiter
+    :return: La liste de tuples des positions des billes présentes
+    """
+
+    if not(type_plateau(plateau)): # Vérifie si le paramètre est un plateau
+        raise TypeError("getPositionBillesPlateau : le paramètre n’est pas un plateau")
+
+    # Vérifie la présence d'une bille à chaque case
+    lst = []
+    dimension = getDimensionsPlateau(plateau)
+    for li in range(dimension[0]):
+        for co in range(dimension[1]):
+            pos = construirePosition(li, co)
+            if isBillePlateau(plateau, pos):
+                lst.append(positionToTuple(pos))
+
+    return lst
+
+
+def modifierPropertyPlateau(plateau : list[list[str, None]], lst : list[tuple[int, int]], n : int, propriete : str, suppression : bool) -> None:
+    """
+    Modifie les propriétés du plateau
+
+    :param plateau: Le plateau à traiter
+    :param lst: La liste des positions à traiter
+    :param n: Le nombre de modifications à effectuer
+    :param propriete: La propriété à mettre pour les billes
+    :param suppression: Le booléen qui indique si on retire les billes voisines horizontales et verticales
+    :return: Rien
+    """
+
+    modif = 0
+    while modif < n and len(lst) > 0:
+        pos = lst[len(lst)-1-modif]
+        plateau[pos[0]][pos[1]][CONST.PROPERTY] = propriete
+        if suppression:
