@@ -721,6 +721,7 @@ def setModeAvancePlateau(plateau : list[list[str, None]], mode : str, pourcentag
     shuffle(lst_pos_bille)
     n = round(len(lst_pos_bille) * nb_alea)
 
+
     if mode == CONST.ADVANCED_1_MODE:
         modifierPropertyPlateau(plateau, lst_pos_bille, round(n*2/3), CONST.TWO, True)
         modifierPropertyPlateau(plateau, lst_pos_bille, round(n*1/3), CONST.THREE, True)
