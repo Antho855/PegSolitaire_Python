@@ -416,7 +416,7 @@ def getDeplacementPlateau(plateau: list[list[str, None]], position_source: dict[
                 col_centre = (position_source[CONST.NCOL] + position[CONST.NCOL]) // 2
                 pos_centre = construirePosition(position[CONST.NLINE], col_centre)
 
-                if difference == 2 and getPropertyPlateau(plateau,pos_centre) == CONST.PEG:  # Vérifie s'il n'y a une case de différence et que celle-ci soit une bille
+                if difference == 2 and getPropertyPlateau(plateau,pos_centre) in [CONST.PEG, CONST.TWO, CONST.THREE]:  # Vérifie s'il n'y a une case de différence et que celle-ci soit une bille
                     couple_source = construireCouple(position_source, construireBille(bille_a_deplacer))
                     liste_bille_sup = [construireCouple(pos_centre, construireBille())]
                     deplacement = construireDeplacement(couple_source, position, liste_bille_sup)
@@ -426,7 +426,7 @@ def getDeplacementPlateau(plateau: list[list[str, None]], position_source: dict[
                 lig_centre = (position_source[CONST.NLINE] + position[CONST.NLINE]) // 2
                 pos_centre = construirePosition(lig_centre, position[CONST.NCOL])
 
-                if difference == 2 and getPropertyPlateau(plateau, pos_centre) == CONST.PEG:  # Vérifie s'il n'y a une case de différence et que celle-ci soit une bille
+                if difference == 2 and getPropertyPlateau(plateau, pos_centre) in [CONST.PEG, CONST.TWO, CONST.THREE]:  # Vérifie s'il n'y a une case de différence et que celle-ci soit une bille
                     couple_source = construireCouple(position_source, construireBille(bille_a_deplacer))
                     liste_bille_sup = [construireCouple(pos_centre, construireBille())]
                     deplacement = construireDeplacement(couple_source, position, liste_bille_sup)
@@ -438,18 +438,18 @@ def getDeplacementPlateau(plateau: list[list[str, None]], position_source: dict[
             if position_source[CONST.NLINE] == position[CONST.NLINE]:  # Compare si les positions ont la même ligne
                 difference = abs(position_source[CONST.NCOL] - position[CONST.NCOL])
 
-                if difference == 3:
+                if difference == 3 or difference == 2:
                     couple_source = construireCouple(position_source, construireBille(bille_a_deplacer))
                     lst_bille_sup = []
                     if position_source[CONST.NCOL] < position[CONST.NCOL]:
                         for i in range(1, difference):
                             pos = construirePosition(position_source[CONST.NLINE], position_source[CONST.NCOL] + i)
-                            if isBillePlateau(plateau, pos):
+                            if getPropertyPlateau(plateau, pos) in [CONST.PEG, CONST.TWO, CONST.THREE]:
                                 lst_bille_sup.append(construireCouple(pos, construireBille()))
                     else:
                         for i in range(1, difference):
                             pos = construirePosition(position_source[CONST.NLINE], position_source[CONST.NCOL] - i)
-                            if isBillePlateau(plateau, pos):
+                            if getPropertyPlateau(plateau, pos) in [CONST.PEG, CONST.TWO, CONST.THREE]:
                                 lst_bille_sup.append(construireCouple(pos, construireBille()))
 
                     if len(lst_bille_sup) > 0:
@@ -458,18 +458,18 @@ def getDeplacementPlateau(plateau: list[list[str, None]], position_source: dict[
             elif position_source[CONST.NCOL] == position[CONST.NCOL]:  # Compare si les positions ont la même colonne
                 difference = abs(position_source[CONST.NLINE] - position[CONST.NLINE])
 
-                if difference == 3:
+                if difference == 3 or difference == 2:
                     couple_source = construireCouple(position_source, construireBille(bille_a_deplacer))
                     lst_bille_sup = []
                     if position_source[CONST.NLINE] < position[CONST.NLINE]:
                         for i in range(1, difference):
                             pos = construirePosition(position_source[CONST.NLINE] + i, position_source[CONST.NCOL])
-                            if isBillePlateau(plateau, pos):
+                            if getPropertyPlateau(plateau, pos) in [CONST.PEG, CONST.TWO, CONST.THREE]:
                                 lst_bille_sup.append(construireCouple(pos, construireBille()))
                     else:
                         for i in range(1, difference):
                             pos = construirePosition(position_source[CONST.NLINE] - i, position_source[CONST.NCOL])
-                            if isBillePlateau(plateau, pos):
+                            if getPropertyPlateau(plateau, pos) in [CONST.PEG, CONST.TWO, CONST.THREE]:
                                 lst_bille_sup.append(construireCouple(pos, construireBille()))
 
                     if len(lst_bille_sup) > 0:
@@ -481,18 +481,18 @@ def getDeplacementPlateau(plateau: list[list[str, None]], position_source: dict[
             if position_source[CONST.NLINE] == position[CONST.NLINE]:  # Compare si les positions ont la même ligne
                 difference = abs(position_source[CONST.NCOL] - position[CONST.NCOL])
 
-                if difference == 4:
+                if difference in [4,3,2]:
                     couple_source = construireCouple(position_source, construireBille(bille_a_deplacer))
                     lst_bille_sup = []
                     if position_source[CONST.NCOL] < position[CONST.NCOL]:
                         for i in range(1, difference):
                             pos = construirePosition(position_source[CONST.NLINE], position_source[CONST.NCOL] + i)
-                            if isBillePlateau(plateau, pos):
+                            if getPropertyPlateau(plateau, pos) in [CONST.PEG, CONST.TWO, CONST.THREE]:
                                 lst_bille_sup.append(construireCouple(pos, construireBille()))
                     else:
                         for i in range(1, difference):
                             pos = construirePosition(position_source[CONST.NLINE], position_source[CONST.NCOL] - i)
-                            if isBillePlateau(plateau, pos):
+                            if getPropertyPlateau(plateau, pos) in [CONST.PEG, CONST.TWO, CONST.THREE]:
                                 lst_bille_sup.append(construireCouple(pos, construireBille()))
                     if len(lst_bille_sup) > 0:
                         deplacement = construireDeplacement(couple_source, position, lst_bille_sup)
@@ -500,18 +500,18 @@ def getDeplacementPlateau(plateau: list[list[str, None]], position_source: dict[
             elif position_source[CONST.NCOL] == position[CONST.NCOL]:  # Compare si les positions ont la même colonne
                 difference = abs(position_source[CONST.NLINE] - position[CONST.NLINE])
 
-                if difference == 4:
+                if difference in [4,3,2]:
                     couple_source = construireCouple(position_source, construireBille(bille_a_deplacer))
                     lst_bille_sup = []
                     if position_source[CONST.NLINE] < position[CONST.NLINE]:
                         for i in range(1, difference):
                             pos = construirePosition(position_source[CONST.NLINE] + i, position_source[CONST.NCOL])
-                            if isBillePlateau(plateau, pos):
+                            if getPropertyPlateau(plateau, pos) in [CONST.PEG, CONST.TWO, CONST.THREE]:
                                 lst_bille_sup.append(construireCouple(pos, construireBille()))
                     else:
                         for i in range(1, difference):
                             pos = construirePosition(position_source[CONST.NLINE] - i, position_source[CONST.NCOL])
-                            if isBillePlateau(plateau, pos):
+                            if getPropertyPlateau(plateau, pos) in [CONST.PEG, CONST.TWO, CONST.THREE]:
                                 lst_bille_sup.append(construireCouple(pos, construireBille()))
 
                     if len(lst_bille_sup) > 0:
